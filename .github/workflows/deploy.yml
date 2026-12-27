@@ -14,26 +14,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build project
-        run: npm run build
-        env:
-          NODE_ENV: production
-          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://python-backend-270384591051.europe-west3.run.app' }}
+      - name: Generate redirect bundle
+        run: |
+          mkdir -p redirect-dist
+          cat <<'EOF' > redirect-dist/index.html
+          <!doctype html>
+          <html lang="tr">
+            <head>
+              <meta charset="utf-8" />
+              <meta http-equiv="refresh" content="0;url=https://speech-to-text-umber-gamma.vercel.app/" />
+              <link rel="canonical" href="https://speech-to-text-umber-gamma.vercel.app/" />
+              <title>Yönlendiriliyor...</title>
+              <script>
+                window.location.replace("https://speech-to-text-umber-gamma.vercel.app/" + window.location.search + window.location.hash);
+              </script>
+            </head>
+            <body>
+              <p>Yeni adrese yönlendiriliyorsunuz: <a href="https://speech-to-text-umber-gamma.vercel.app/">https://speech-to-text-umber-gamma.vercel.app/</a></p>
+            </body>
+          </html>
+          EOF
+          cp redirect-dist/index.html redirect-dist/404.html
+          touch redirect-dist/.nojekyll
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./redirect-dist

@@ -5,9 +5,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const production = mode === 'production';
 
-  const apiUrl = production
-    ? (env.VITE_API_URL || 'https://python-backend-270384591051.europe-west3.run.app')
-    : '';
+  const apiUrl = production ? (env.VITE_API_URL || '') : '';
 
   return {
     resolve: {
@@ -35,6 +33,6 @@ export default defineConfig(({ mode }) => {
       outDir: 'dist',
       emptyOutDir: true,
     },
-    base: '/speech-to-text/',
+    base: process.env.VERCEL ? '/' : '/speech-to-text/',
   };
 });
