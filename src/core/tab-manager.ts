@@ -45,9 +45,11 @@ export class TabManager {
             const btnTab = btn.getAttribute('data-tab');
             if (btnTab === tabName) {
                 btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
                 targetButton = btn;
             } else {
                 btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
             }
         });
 
